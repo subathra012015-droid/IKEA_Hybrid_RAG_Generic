@@ -1,0 +1,26 @@
+application:
+  name: "Hybrid RAG Customer Assistant"
+  domain_name: "IKEA"
+  domain_description: "IKEA customer-service FAQ information"
+
+knowledge_source:
+  name: "IKEA FAQ"
+  url: "https://www.ikea.com/us/en/customer-service/faq/"
+
+storage:
+  snapshot_path: "data/snapshots/ikea_faq_snapshot.json"
+  chroma_directory: "data/chroma"
+  parent_collection: "faq_parents"
+  child_collection: "faq_children"
+
+runtime:
+  conversation_history_messages: 12
+  history_messages_for_resolution: 6
+
+ui:
+  terminal:
+    exit_commands:
+      - "exit"
+      - "quit"
+    clear_commands:
+      - "clear"

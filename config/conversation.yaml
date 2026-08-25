@@ -1,0 +1,69 @@
+deterministic:
+  confirm:
+    - "yes"
+    - "yeah"
+    - "yep"
+    - "sure"
+    - "ok"
+    - "okay"
+
+  continue:
+    - "go"
+    - "next"
+    - "proceed"
+    - "continue"
+
+  reject:
+    - "no"
+    - "nope"
+    - "stop"
+
+reference_patterns:
+  - "^\\d+$"
+  - "^first$"
+  - "^second$"
+  - "^third$"
+  - "^fourth$"
+  - "^fifth$"
+  - "^last$"
+  - "^the .* one$"
+  - "^that one$"
+  - "^this one$"
+
+contextual_patterns:
+  - "^what about\\b"
+  - "^how about\\b"
+  - "^tell me more\\b"
+  - "^more details\\b"
+  - "^more about\\b"
+  - "^how long\\b"
+  - "^how much\\b"
+  - "^what happens next\\b"
+
+semantic_actions:
+  confirm:
+    description: >
+      The user agrees with, accepts, or confirms the assistant's previous suggestion, question, or offer.
+  continue:
+    description: >
+      The user wants to continue the current topic, process, explanation, action, or next step.
+  reject:
+    description: >
+      The user declines, rejects, stops, or does not want to continue the previous suggestion.
+  option_selection:
+    description: >
+      The user chooses or refers to one of the options previously shown by the assistant.
+  contextual:
+    description: >
+      The user asks for more information or asks a question whose meaning depends on previous conversation context.
+  standalone:
+    description: >
+      The user starts a new topic or asks a question that can be understood independently.
+
+local_semantic:
+  enabled: true
+  model_name: "sentence-transformers/all-MiniLM-L6-v2"
+  confidence_threshold: 0.62
+
+llm_fallback:
+  enabled: true

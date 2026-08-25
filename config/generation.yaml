@@ -1,0 +1,14 @@
+fallback:
+  unsupported_answer: "I don't know based on the configured knowledge source."
+
+capability:
+  allow_external_actions: false
+
+source_display:
+  enabled: true
+  label: "Source"
+
+enumeration:
+  ask_follow_up: true
+
+temperature: 0

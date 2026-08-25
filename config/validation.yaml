@@ -1,0 +1,20 @@
+faq_validation:
+  required_fields:
+    - "faq_id"
+    - "question"
+    - "answer"
+    - "source"
+
+  minimum_question_length: 8
+  minimum_answer_length: 2
+  warning_answer_length: 20
+
+  generic_questions:
+    - "How can we help you?"
+
+  duplicate_detection:
+    enabled: true
+    field: "faq_id"
+
+  short_answer:
+    behavior: "warning"

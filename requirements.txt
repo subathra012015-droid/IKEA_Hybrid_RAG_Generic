@@ -1,0 +1,12 @@
+python-dotenv
+pydantic>=2
+pydantic-settings
+PyYAML
+requests
+beautifulsoup4
+langchain-core
+langchain-openai
+chromadb
+rank-bm25
+sentence-transformers
+numpy

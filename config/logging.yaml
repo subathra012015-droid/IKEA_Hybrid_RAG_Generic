@@ -1,0 +1,25 @@
+logging:
+  level: "INFO"
+  format_type: "text"
+
+  console:
+    enabled: true
+    level: "INFO"
+
+  file:
+    enabled: true
+    level: "DEBUG"
+    directory: "logs"
+    filename: "hybrid_rag.log"
+
+  rotation:
+    enabled: true
+    max_bytes: 10485760
+    backup_count: 5
+
+  development:
+    show_faq_preview: false
+    faq_preview_count: 5
+    show_parent_child_preview: false
+    parent_preview_count: 3
+    show_retrieval_scores: false

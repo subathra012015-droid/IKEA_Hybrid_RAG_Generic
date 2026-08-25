@@ -1,0 +1,59 @@
+business_intents:
+  factual:
+    description: "The user asks for a specific fact or piece of information."
+    retrieval_strategy: "focused"
+  enumeration:
+    description: "The user asks for all, several, or available options belonging to a topic."
+    retrieval_strategy: "expand_parent"
+  comparison:
+    description: "The user asks to compare two or more alternatives."
+    retrieval_strategy: "multi_target"
+  procedural:
+    description: "The user asks how to perform an action or process."
+    retrieval_strategy: "focused"
+  policy:
+    description: "The user asks about a rule, condition, restriction, policy, or exception."
+    retrieval_strategy: "policy_focused"
+  troubleshooting:
+    description: "The user describes a problem and asks how to resolve it."
+    retrieval_strategy: "troubleshooting_focused"
+  definition:
+    description: "The user asks what something is or what a term means."
+    retrieval_strategy: "definition_focused"
+  recommendation:
+    description: "The user wants help choosing between supported alternatives."
+    retrieval_strategy: "multi_target"
+  confirmation:
+    description: "The user asks whether their understanding is correct."
+    retrieval_strategy: "contextual_focused"
+  eligibility:
+    description: "The user asks whether they qualify for or meet conditions for something."
+    retrieval_strategy: "policy_focused"
+  availability:
+    description: "The user asks whether a product, service, feature, or option is available."
+    retrieval_strategy: "focused"
+  status_tracking:
+    description: "The user asks how to check status, tracking, progress, or delivery state."
+    retrieval_strategy: "focused"
+  transaction_action:
+    description: "The user asks to perform an external action such as book, cancel, change, or place an order."
+    retrieval_strategy: "focused"
+  social:
+    description: "The message is a greeting, thanks, or social interaction and needs no knowledge retrieval."
+    retrieval_strategy: "none"
+  out_of_scope:
+    description: "The query is outside the configured knowledge domain."
+    retrieval_strategy: "none"
+
+social_phrases:
+  greetings:
+    - "hi"
+    - "hello"
+    - "hey"
+    - "good morning"
+    - "good afternoon"
+    - "good evening"
+  thanks:
+    - "thanks"
+    - "thank you"
+    - "thanks a lot"

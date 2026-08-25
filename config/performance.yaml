@@ -1,0 +1,21 @@
+startup:
+  build_bm25_parallel: true
+
+retrieval:
+  embed_query_once: true
+
+  parallel:
+    enabled: true
+    parent_semantic: true
+    child_semantic: true
+    parent_bm25: true
+    child_bm25: true
+
+  max_workers:
+    mode: "auto"
+    fallback: 4
+    maximum: 8
+
+caching:
+  local_semantic_model: true
+  intent_prototypes: true

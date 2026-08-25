@@ -1,0 +1,31 @@
+chunking:
+  strategy: "adaptive_structure_semantic"
+  unit: "tokens_approx"
+  preserve_complete_short_documents: true
+
+  adaptive:
+    target_mode: "corpus_percentile"
+    target_percentile: 75
+
+    minimum_tokens:
+      mode: "auto"
+      fallback: 120
+
+    maximum_tokens:
+      mode: "auto"
+      fallback: 800
+
+    hard_maximum_tokens: 1200
+
+  semantic_split:
+    enabled: true
+    similarity_threshold:
+      mode: "auto"
+      fallback: 0.62
+
+  overlap:
+    strategy: "semantic_boundary"
+    fixed_tokens: 0
+    maximum_sentences: 1
+
+  sentence_split_regex: '(?<=[.!?])\s+'

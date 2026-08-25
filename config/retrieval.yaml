@@ -1,0 +1,26 @@
+semantic:
+  top_k: 8
+
+bm25:
+  top_k: 8
+
+fusion:
+  method: "rrf"
+  top_k: 12
+  rrf_k: 60
+
+reranking:
+  enabled: true
+  top_k: 5
+
+focused_retrieval:
+  parent_top_k: 1
+  child_top_k: 3
+
+comparison_retrieval:
+  parent_top_k: 4
+  child_top_k: 8
+
+query_embedding_cache:
+  enabled: true
+  max_entries: 256

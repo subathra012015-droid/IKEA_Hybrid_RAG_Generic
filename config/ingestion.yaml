@@ -1,0 +1,12 @@
+request:
+  timeout_seconds: 30
+  user_agent: "Generic-Hybrid-RAG/1.0"
+  retries: 2
+
+extraction:
+  prefer_json_ld: true
+  question_min_chars: 8
+  answer_min_chars: 2
+
+snapshot:
+  pretty_json: true
