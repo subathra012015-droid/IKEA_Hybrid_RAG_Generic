@@ -1,0 +1,49 @@
+change_detection:
+  enabled: true
+
+  identity:
+    field: "faq_id"
+
+  comparison:
+    strategy: "content_hash"
+
+    include_fields: []
+
+    ignore_fields:
+      - "fetched_at"
+      - "processed_at"
+      - "updated_at"
+      - "created_at"
+      - "content_hash"
+
+    normalize:
+      trim_strings: true
+      collapse_whitespace: true
+      lowercase_identity: false
+
+  reporting:
+    enabled: true
+
+    directory: "data/change_reports"
+
+    latest_filename: "latest_change_report.json"
+
+    timestamped_reports: true
+
+    pretty_json: true
+
+    include_full_records: true
+
+  snapshot:
+    backup_previous: true
+
+    backup_directory: "data/snapshots/history"
+
+  vector_sync:
+    enabled: true
+
+    remove_deleted_parents: true
+
+    remove_deleted_children: true
+
+    remove_modified_children: true

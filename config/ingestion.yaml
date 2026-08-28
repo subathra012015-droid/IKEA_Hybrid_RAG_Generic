@@ -4,9 +4,19 @@ request:
   retries: 2
 
 extraction:
+  extractor: "generic_faq"
+
   prefer_json_ld: true
+
   question_min_chars: 8
+  question_max_chars: 350
+
   answer_min_chars: 2
+  answer_max_chars: 4000
+
+  maximum_answer_blocks: 5
+
+  maximum_combined_answer_chars: 1800
 
 snapshot:
   pretty_json: true

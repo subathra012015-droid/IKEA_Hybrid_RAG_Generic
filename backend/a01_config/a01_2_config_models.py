@@ -1,7 +1,12 @@
 from __future__ import annotations
 
 from typing import Any
+
 from pydantic import BaseModel
+
+# ============================================================
+# APPLICATION
+# ============================================================
 
 
 class AppConfig(BaseModel):
@@ -12,18 +17,38 @@ class AppConfig(BaseModel):
     ui: dict[str, Any]
 
 
+# ============================================================
+# INGESTION
+# ============================================================
+
+
 class IngestionConfig(BaseModel):
     request: dict[str, Any]
     extraction: dict[str, Any]
     snapshot: dict[str, Any]
 
 
+# ============================================================
+# VALIDATION
+# ============================================================
+
+
 class ValidationConfig(BaseModel):
     faq_validation: dict[str, Any]
 
 
+# ============================================================
+# PROCESSING
+# ============================================================
+
+
 class ProcessingConfig(BaseModel):
     chunking: dict[str, Any]
+
+
+# ============================================================
+# RETRIEVAL
+# ============================================================
 
 
 class RetrievalConfig(BaseModel):
@@ -36,10 +61,20 @@ class RetrievalConfig(BaseModel):
     query_embedding_cache: dict[str, Any]
 
 
+# ============================================================
+# PERFORMANCE
+# ============================================================
+
+
 class PerformanceConfig(BaseModel):
     startup: dict[str, Any]
     retrieval: dict[str, Any]
     caching: dict[str, Any]
+
+
+# ============================================================
+# CONVERSATION
+# ============================================================
 
 
 class ConversationConfig(BaseModel):
@@ -51,9 +86,19 @@ class ConversationConfig(BaseModel):
     llm_fallback: dict[str, Any]
 
 
+# ============================================================
+# INTENTS
+# ============================================================
+
+
 class IntentConfig(BaseModel):
     business_intents: dict[str, dict[str, Any]]
     social_phrases: dict[str, list[str]]
+
+
+# ============================================================
+# GENERATION
+# ============================================================
 
 
 class GenerationConfig(BaseModel):
@@ -64,18 +109,48 @@ class GenerationConfig(BaseModel):
     temperature: float = 0
 
 
+# ============================================================
+# LOGGING
+# ============================================================
+
+
 class LoggingConfig(BaseModel):
     logging: dict[str, Any]
 
 
+# ============================================================
+# CHANGE DETECTION
+# ============================================================
+
+
+class ChangeDetectionConfig(BaseModel):
+    change_detection: dict[str, Any]
+
+
+# ============================================================
+# COMPLETE PROJECT CONFIG
+# ============================================================
+
+
 class ProjectConfig(BaseModel):
     app: AppConfig
+
     ingestion: IngestionConfig
+
     validation: ValidationConfig
+
     processing: ProcessingConfig
+
     retrieval: RetrievalConfig
+
     performance: PerformanceConfig
+
     conversation: ConversationConfig
+
     intents: IntentConfig
+
     generation: GenerationConfig
+
     logging: LoggingConfig
+
+    change_detection: ChangeDetectionConfig
