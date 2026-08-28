@@ -1,3 +1,31 @@
+# ============================================================
+# CONVERSATION CLASSIFICATION CONFIGURATION
+#
+# Purpose:
+#   Controls how the application identifies:
+#   - simple deterministic user actions
+#   - conversational references
+#   - semantic actions
+#   - local Hugging Face classification
+#   - OpenAI fallback behavior
+#
+# Important:
+#   The local Hugging Face scores are cosine-similarity scores.
+#   They are NOT probabilities.
+# ============================================================
+
+# ------------------------------------------------------------
+# 1. SIMPLE DETERMINISTIC ACTIONS
+#
+# These are handled without Hugging Face or OpenAI.
+#
+# Example:
+#   "yes"      -> confirm
+#   "continue" -> continue
+#   "no"       -> reject
+#
+# This is the fastest and cheapest classification path.
+# ------------------------------------------------------------
 deterministic:
   confirm:
     - "yes"
@@ -18,6 +46,16 @@ deterministic:
     - "nope"
     - "stop"
 
+# ------------------------------------------------------------
+# 2. OPTION / REFERENCE PATTERNS
+#
+# Used when the user refers to something previously displayed.
+#
+# Examples:
+#   "1"
+#   "first"
+#   "that one"
+# ------------------------------------------------------------
 reference_patterns:
   - "^\\d+$"
   - "^first$"
@@ -30,6 +68,17 @@ reference_patterns:
   - "^that one$"
   - "^this one$"
 
+# ------------------------------------------------------------
+# 3. CONTEXTUAL FOLLOW-UP PATTERNS
+#
+# These phrases usually depend on previous conversation history.
+#
+# Example:
+#   Assistant: "Installation is available."
+#   User: "How much?"
+#
+# "How much?" cannot be understood correctly without history.
+# ------------------------------------------------------------
 contextual_patterns:
   - "^what about\\b"
   - "^how about\\b"
@@ -40,30 +89,93 @@ contextual_patterns:
   - "^how much\\b"
   - "^what happens next\\b"
 
+# ------------------------------------------------------------
+# 4. SEMANTIC CONVERSATION ACTIONS
+#
+# These descriptions are converted into embeddings by the
+# local Hugging Face SentenceTransformer model.
+#
+# The user's query embedding is compared with these descriptions
+# using cosine similarity.
+# ------------------------------------------------------------
 semantic_actions:
   confirm:
     description: >
-      The user agrees with, accepts, or confirms the assistant's previous suggestion, question, or offer.
+      The user agrees with, accepts, or confirms the assistant's
+      previous suggestion, question, or offer.
+
   continue:
     description: >
-      The user wants to continue the current topic, process, explanation, action, or next step.
+      The user wants to continue the current topic, process,
+      explanation, action, or next step.
+
   reject:
     description: >
-      The user declines, rejects, stops, or does not want to continue the previous suggestion.
+      The user declines, rejects, stops, or does not want to
+      continue the previous suggestion.
+
   option_selection:
     description: >
-      The user chooses or refers to one of the options previously shown by the assistant.
+      The user chooses or refers to one of the options previously
+      shown by the assistant.
+
   contextual:
     description: >
-      The user asks for more information or asks a question whose meaning depends on previous conversation context.
+      The user asks for more information or asks a question whose
+      meaning depends on previous conversation context.
+
   standalone:
     description: >
-      The user starts a new topic or asks a question that can be understood independently.
+      The user starts a new topic or asks a question that can be
+      understood independently.
 
+# ------------------------------------------------------------
+# 5. LOCAL HUGGING FACE SEMANTIC CLASSIFIER
+#
+# Model:
+#   sentence-transformers/all-MiniLM-L6-v2
+#
+# Runs locally after it has been downloaded.
+#
+# minimum_similarity:
+#   The best semantic match must be at least this strong.
+#
+# minimum_margin:
+#   The difference between:
+#
+#       best_score - second_best_score
+#
+#   must also be large enough.
+#
+# Example:
+#
+#   installation = 0.82
+#   delivery     = 0.81
+#
+#   margin = 0.01
+#
+# Even though 0.82 looks strong, the two results are almost tied.
+# Therefore we should fall back to OpenAI.
+#
+# These starting values will later be tuned using LangSmith tests.
+# ------------------------------------------------------------
 local_semantic:
   enabled: true
-  model_name: "sentence-transformers/all-MiniLM-L6-v2"
-  confidence_threshold: 0.62
 
+  model_name: "sentence-transformers/all-MiniLM-L6-v2"
+
+  minimum_similarity: 0.62
+
+  minimum_margin: 0.05
+
+# ------------------------------------------------------------
+# 6. OPENAI FALLBACK
+#
+# OpenAI is used only when:
+#   - the local semantic classifier is uncertain, or
+#   - conversation context needs deeper interpretation.
+#
+# This reduces unnecessary OpenAI classification calls.
+# ------------------------------------------------------------
 llm_fallback:
   enabled: true

@@ -1,64 +1,53 @@
-from __future__ import annotations
+"""
+Application logging configuration.
 
-import json
+Purpose
+-------
+Keep useful project logs visible while suppressing noisy logs from
+third-party libraries such as HTTP clients and Hugging Face.
+
+This keeps the terminal readable for end users while still allowing
+our own application logs to be shown.
+"""
+
 import logging
-from logging.handlers import RotatingFileHandler
-from pathlib import Path
-
-from backend.a01_config.a01_3_config_loader import get_config
-
-
-class JsonFormatter(logging.Formatter):
-    def format(self, record: logging.LogRecord) -> str:
-        payload = {
-            "level": record.levelname,
-            "logger": record.name,
-            "message": record.getMessage(),
-        }
-        if record.exc_info:
-            payload["exception"] = self.formatException(record.exc_info)
-        return json.dumps(payload, ensure_ascii=False)
 
 
 def configure_logging() -> None:
-    cfg = get_config().logging.logging
+    """
+    Configure application-wide logging.
 
-    root = logging.getLogger()
-    root.handlers.clear()
-    root.setLevel(getattr(logging, str(cfg.get("level", "INFO")).upper()))
+    Project logs remain visible at INFO level.
+    Third-party infrastructure logs are reduced to WARNING level.
+    """
 
-    formatter = (
-        JsonFormatter()
-        if str(cfg.get("format_type", "text")).lower() == "json"
-        else logging.Formatter(
-            "%(asctime)s | %(levelname)s | %(name)s | %(message)s"
-        )
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(asctime)s | %(levelname)s | %(name)s | %(message)s",
     )
 
-    console_cfg = cfg.get("console", {})
-    if console_cfg.get("enabled", True):
-        handler = logging.StreamHandler()
-        handler.setLevel(
-            getattr(logging, str(console_cfg.get("level", "INFO")).upper())
-        )
-        handler.setFormatter(formatter)
-        root.addHandler(handler)
+    # ------------------------------------------------------------
+    # Suppress noisy HTTP client logs.
+    #
+    # These libraries normally print every HTTP request such as:
+    # GET / HEAD / POST requests to Hugging Face and OpenAI.
+    # ------------------------------------------------------------
+    logging.getLogger("httpx").setLevel(logging.WARNING)
+    logging.getLogger("httpcore").setLevel(logging.WARNING)
 
-    file_cfg = cfg.get("file", {})
-    if file_cfg.get("enabled", True):
-        directory = Path(file_cfg.get("directory", "logs"))
-        directory.mkdir(parents=True, exist_ok=True)
-        path = directory / file_cfg.get("filename", "hybrid_rag.log")
+    # Some parts of the application/library stack may use this alias.
+    logging.getLogger("httpx2").setLevel(logging.WARNING)
 
-        rotation = cfg.get("rotation", {})
-        handler = RotatingFileHandler(
-            path,
-            maxBytes=int(rotation.get("max_bytes", 10_485_760)),
-            backupCount=int(rotation.get("backup_count", 5)),
-            encoding="utf-8",
-        )
-        handler.setLevel(
-            getattr(logging, str(file_cfg.get("level", "DEBUG")).upper())
-        )
-        handler.setFormatter(formatter)
-        root.addHandler(handler)
+    # ------------------------------------------------------------
+    # Suppress verbose Hugging Face/model-loading logs.
+    #
+    # Actual warnings and errors will still be shown.
+    # ------------------------------------------------------------
+    logging.getLogger("huggingface_hub").setLevel(logging.WARNING)
+    logging.getLogger("sentence_transformers").setLevel(logging.WARNING)
+    logging.getLogger("transformers").setLevel(logging.WARNING)
+
+    # ------------------------------------------------------------
+    # Keep our own project logs at INFO.
+    # ------------------------------------------------------------
+    logging.getLogger("backend").setLevel(logging.INFO)

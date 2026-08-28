@@ -1,26 +1,146 @@
+# ============================================================
+# HYBRID RETRIEVAL CONFIGURATION
+#
+# Retrieval flow:
+#
+#     Query
+#       |
+#       +--> Semantic vector search
+#       |
+#       +--> BM25 lexical search
+#               |
+#               v
+#              RRF
+#               |
+#               v
+#       Conditional reranking
+#
+# OpenAI reranking is used only when the fused result appears
+# ambiguous.
+# ============================================================
+
+
+# ------------------------------------------------------------
+# SEMANTIC VECTOR SEARCH
+#
+# Number of vector-search results requested from Chroma.
+# ------------------------------------------------------------
 semantic:
+
   top_k: 8
 
+
+# ------------------------------------------------------------
+# BM25 LEXICAL SEARCH
+#
+# Number of keyword/lexical results returned.
+# ------------------------------------------------------------
 bm25:
+
   top_k: 8
 
+
+# ------------------------------------------------------------
+# RECIPROCAL RANK FUSION
+#
+# Combines:
+#
+#   semantic ranking
+#   BM25 ranking
+#
+# RRF uses rank positions rather than trying to compare
+# incompatible vector and BM25 score scales directly.
+# ------------------------------------------------------------
 fusion:
+
   method: "rrf"
+
   top_k: 12
+
+  # RRF smoothing constant.
+  #
+  # This is NOT the number of documents.
   rrf_k: 60
 
+
+# ------------------------------------------------------------
+# CONDITIONAL LLM RERANKING
+#
+# Previously:
+#     reranker ran whenever reranking.enabled=true
+#
+# Now:
+#     use RRF directly when the winner is clear
+#     call the OpenAI reranker only when needed
+#
+# This reduces:
+#     API cost
+#     response latency
+#     prompt-token consumption
+# ------------------------------------------------------------
 reranking:
+
   enabled: true
+
+  # Number of final parent candidates retained.
   top_k: 5
 
+  conditional:
+
+    enabled: true
+
+    # At least two candidates are required before the system
+    # can compare first place against second place.
+    minimum_candidates: 2
+
+    # Relative RRF margin:
+    #
+    #     (top_score - second_score) / top_score
+    #
+    # If the difference is less than or equal to 15%,
+    # the ranking is considered close/ambiguous.
+    #
+    # This is a starting value and will later be tuned
+    # using LangSmith traces.
+    maximum_relative_margin: 0.15
+
+    # If the top candidate appeared in only one retrieval branch
+    # (semantic OR BM25, rather than both), reranking is safer.
+    rerank_single_source_top_result: true
+
+
+# ------------------------------------------------------------
+# FOCUSED RETRIEVAL
+#
+# Used for narrow/specific questions.
+# ------------------------------------------------------------
 focused_retrieval:
+
   parent_top_k: 1
+
   child_top_k: 3
 
+
+# ------------------------------------------------------------
+# COMPARISON / BROAD RETRIEVAL
+#
+# Used when more candidates are needed.
+# ------------------------------------------------------------
 comparison_retrieval:
+
   parent_top_k: 4
+
   child_top_k: 8
 
+
+# ------------------------------------------------------------
+# QUERY-EMBEDDING CACHE
+#
+# Avoid recalculating an embedding for an identical query
+# inside the running process.
+# ------------------------------------------------------------
 query_embedding_cache:
+
   enabled: true
+
   max_entries: 256

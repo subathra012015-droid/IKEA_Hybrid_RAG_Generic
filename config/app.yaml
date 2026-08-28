@@ -1,26 +1,64 @@
+# ============================================================
+# APPLICATION
+# ============================================================
+
 application:
+  # Generic application name.
+  # This does not need to change when the knowledge website changes.
   name: "Hybrid RAG Customer Assistant"
+
+  # Current business/domain configured for this deployment.
+  # Python code can use this when constructing greetings,
+  # prompts, classifications, and grounded responses.
   domain_name: "IKEA"
+
+  # Description of what this deployment knows about.
   domain_description: "IKEA customer-service FAQ information"
 
+# ============================================================
+# KNOWLEDGE SOURCE
+# ============================================================
+
 knowledge_source:
+  # Human-readable name of the current source.
   name: "IKEA FAQ"
+
+  # Website used by the ingestion pipeline.
   url: "https://www.ikea.com/us/en/customer-service/faq/"
 
+# ============================================================
+# STORAGE
+# ============================================================
+
 storage:
+  # Keep the existing working snapshot path for now.
   snapshot_path: "data/snapshots/ikea_faq_snapshot.json"
+
+  # Existing working Chroma persistence directory.
   chroma_directory: "data/chroma"
+
+  # Keep current collection names because the working
+  # Chroma database already contains these collections.
   parent_collection: "faq_parents"
   child_collection: "faq_children"
+
+# ============================================================
+# RUNTIME
+# ============================================================
 
 runtime:
   conversation_history_messages: 12
   history_messages_for_resolution: 6
+
+# ============================================================
+# TERMINAL UI
+# ============================================================
 
 ui:
   terminal:
     exit_commands:
       - "exit"
       - "quit"
+
     clear_commands:
       - "clear"

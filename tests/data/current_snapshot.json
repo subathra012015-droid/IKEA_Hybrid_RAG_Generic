@@ -1,0 +1,23 @@
+[
+    {
+        "faq_id": "faq_001",
+        "question": "How can I track my order?",
+        "answer": "You can track your order using the order tracking service.",
+        "category": "orders",
+        "source_url": "https://example.com/faq/order-tracking"
+    },
+    {
+        "faq_id": "faq_002",
+        "question": "How can I return a product?",
+        "answer": "Products can be returned within 60 days.",
+        "category": "returns",
+        "source_url": "https://example.com/faq/returns"
+    },
+    {
+        "faq_id": "faq_004",
+        "question": "Do you provide installation services?",
+        "answer": "Installation services are available for selected products.",
+        "category": "services",
+        "source_url": "https://example.com/faq/installation"
+    }
+]
